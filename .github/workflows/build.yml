@@ -17,13 +17,7 @@ jobs:
 
     - name: Build EBOOT.PBP
       run: |
-        # Исправлено: используем -s TITLE для генерации PARAM.SFO
-        mksfoex -s TITLE "ImageViewer" PARAM.SFO
-        
-        # Упаковываем всё в настоящий EBOOT.PBP с помощью pack-pbp
-        pack-pbp EBOOT.PBP PARAM.SFO NULL NULL NULL NULL NULL script.lua NULL
-        
-        # Создаем папку для готового результата и складываем туда файлы
+        make
         mkdir -p final_build
         cp EBOOT.PBP final_build/
         cp *.png final_build/ 2>/dev/null || :
