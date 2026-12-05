@@ -21,7 +21,6 @@ jobs:
         make
         mkdir -p final_build
         cp EBOOT.PBP final_build/
-        cp *.png final_build/ 2>/dev/null || :
 
     - name: Upload artifact
       uses: actions/upload-artifact@v4
