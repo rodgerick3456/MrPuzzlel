@@ -40,7 +40,7 @@ static void setup_callbacks(void) {
 /* ---------- sounds (WAV -> 44100 Hz stereo 16-bit) ---------- */
 #define NUM_SOUNDS 12
 #define SND_MUSIC 11      // provision.wav - starts after START
-#define MUSIC_LOOP 1      // 1 = loop forever, 0 = play once
+#define MUSIC_LOOP 0      // 1 = loop forever, 0 = play once
 #define MUSIC_VOLUME 60   // percent
 #define CHUNK 1024
 
