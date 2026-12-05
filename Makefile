@@ -8,10 +8,10 @@ ASFLAGS = $(CFLAGS)
 
 LIBDIR =
 LDFLAGS =
-LIBS = -lpng -ljpeg -lz -lpspgu -lpspaudio -lpspvfpu -lpsphprm -lpsprtc -lm
+LIBS = -lpspgu -lpspgum -lpspaudio -lpspvfpu -lpsphprm -lpsprtc -lm
 
 EXTRA_TARGETS = EBOOT.PBP
-PSP_EBOOT_TITLE = ImageViewer
+PSP_EBOOT_TITLE = MrPuzzle Viewer
 
 PSPSDK = $(shell psp-config --pspsdk-path)
 include $(PSPSDK)/lib/build.mak
