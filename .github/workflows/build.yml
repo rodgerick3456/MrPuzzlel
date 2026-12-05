@@ -17,8 +17,8 @@ jobs:
 
     - name: Build EBOOT.PBP
       run: |
-        # Генерируем PARAM.SFO, если его нет
-        mksfoex -d "ImageViewer" PARAM.SFO
+        # Исправлено: используем -s TITLE для генерации PARAM.SFO
+        mksfoex -s TITLE "ImageViewer" PARAM.SFO
         
         # Упаковываем всё в настоящий EBOOT.PBP с помощью pack-pbp
         pack-pbp EBOOT.PBP PARAM.SFO NULL NULL NULL NULL NULL script.lua NULL
@@ -33,3 +33,4 @@ jobs:
       with:
         name: PSP-ImageViewer-App
         path: final_build/
+        
