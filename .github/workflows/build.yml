@@ -1,61 +1,19 @@
-name: Build PSP Homebrew
-
-on:
-  push:
-    branches: [ main, master ]
-  workflow_dispatch:
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    container:
-      image: pspdev/pspdev:latest
-
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
 
-    - name: Prepare and Build PBP
+    - name: Build EBOOT.PBP
       run: |
-        echo "Создаем рабочую директорию..."
-        mkdir -p build_output
+        # Генерируем PARAM.SFO, если его нет
+        mksfoex -d "ImageViewer" PARAM.SFO
         
-        # Проверяем наличие PARAM.SFO, если его нет — создаем базовый через mksfoex (если доступно)
-        if [ ! -f "PARAM.SFO" ]; then
-          echo "PARAM.SFO не найден, генерируем стандартный..."
-          mksfoex -d "ImageViewer" PARAM.SFO
-        fi
-
-        # Ищем иконку (ICON0.PNG), если есть — берем её, если нет — пропускаем
-        ICON=""
-        if [ -f "ICON0.PNG" ]; then
-          ICON="ICON0.PNG"
-        elif [ -f "icon0.png" ]; then
-          ICON="icon0.png"
-        fi
-
-        # Проверяем наличие Lua Player (предполагаем, что интерпретатор подшит или используется стандартный)
-        # Для простого запуска скрипта через Lua Player HM нам нужно упаковать EBOOT.PBP
-        # Если у тебя есть готовый EBOOT.PBP от Lua Player, переименуй его в BASE.PBP или используй pack-pbp
+        # Упаковываем всё в настоящий EBOOT.PBP с помощью pack-pbp
+        # Формат: pack-pbp EBOOT.PBP PARAM.SFO ICON0.PNG PIC0.PNG PIC1.PNG SND0.PNG PMF.PRX SCRIPT.LUA DATA.BIN
+        # Вместо отсутствующих картинок/звуков ставим NULL
+        pack-pbp EBOOT.PBP PARAM.SFO NULL NULL NULL NULL NULL script.lua NULL
         
-        echo "Сборка EBOOT.PBP..."
-        # Пример упаковки, если есть PARAM.SFO, скрипт и картинки
-        # pack-pbp синтаксис: pack-pbp EBOOT.PBP PARAM.SFO ICON0.PNG NULL NULL NULL NULL SCRIPT.LUA NULL
-        
-        # Самый надежный способ для Lua Player: положить готовый EBOOT.PBP самого плеера, 
-        # а твой script.lua и картинки просто положить рядом на карточке памяти.
-        # Поэтому GitHub Actions просто соберёт архив со всеми твоими файлами:
-        
-        cp script.lua build_output/
-        cp *.png build_output/ 2>/dev/null || :
-        cp *.jpg build_output/ 2>/dev/null || :
-        cp PARAM.SFO build_output/
-        
-        if [ -f "ICON0.PNG" ]; then cp ICON0.PNG build_output/; fi
-
-    - name: Upload artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: PSP-ImageViewer-Files
-        path: build_output/
+        # Создаем папку для готового результата
+        mkdir -p final_build
+        cp EBOOT.PBP final_build/
+        cp *.png final_build/ 2>/dev/null || :
         
