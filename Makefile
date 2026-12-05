@@ -8,7 +8,7 @@ ASFLAGS = $(CFLAGS)
 
 LIBDIR =
 LDFLAGS =
-LIBS = -lSDL_image -lSDL -lpng -ljpeg -lz -lpspirda -lpspgu -lpspaudio -lpspvfpu -lpsphprm -lpsprtc -lm
+LIBS = -lSDL_image -lSDL -lpng -ljpeg -lz -lpspgu -lpspaudio -lpspvfpu -lpsphprm -lpsprtc -lm
 
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = ImageViewer
