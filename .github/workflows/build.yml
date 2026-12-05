@@ -17,6 +17,7 @@ jobs:
 
     - name: Build EBOOT.PBP
       run: |
+        make clean
         make
         mkdir -p final_build
         cp EBOOT.PBP final_build/
