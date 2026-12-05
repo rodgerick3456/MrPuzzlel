@@ -1,3 +1,16 @@
+name: Build PSP Homebrew
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: pspdev/pspdev:latest
+
     steps:
     - name: Checkout repository
       uses: actions/checkout@v4
@@ -8,12 +21,15 @@
         mksfoex -d "ImageViewer" PARAM.SFO
         
         # Упаковываем всё в настоящий EBOOT.PBP с помощью pack-pbp
-        # Формат: pack-pbp EBOOT.PBP PARAM.SFO ICON0.PNG PIC0.PNG PIC1.PNG SND0.PNG PMF.PRX SCRIPT.LUA DATA.BIN
-        # Вместо отсутствующих картинок/звуков ставим NULL
         pack-pbp EBOOT.PBP PARAM.SFO NULL NULL NULL NULL NULL script.lua NULL
         
-        # Создаем папку для готового результата
+        # Создаем папку для готового результата и складываем туда файлы
         mkdir -p final_build
         cp EBOOT.PBP final_build/
         cp *.png final_build/ 2>/dev/null || :
-        
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: PSP-ImageViewer-App
+        path: final_build/
